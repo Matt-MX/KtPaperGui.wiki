@@ -112,6 +112,7 @@ class CustomGuiButton() : GuiButton() {
         if (clicked) return
         clicked = true
         item = ItemBuilder(Material.STONE).name("&7Unavailable").make()
+        // Update the item for the player
         update(e.whoClicked as Player)
         // Call this if you want other events to be called
         super.thisClicked(e)
@@ -121,3 +122,6 @@ class CustomGuiButton() : GuiButton() {
 ```
 
 This will make it so the button can only be clicked once, then it will turn to stone.
+
+You can create more complex things, but we'll keep it at that for now.
+
