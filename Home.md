@@ -118,10 +118,16 @@ class CustomGuiButton() : GuiButton() {
         super.thisClicked(e)
     }
 
+    override fun copy(parent: IGuiScreen): CustomGuiButton {
+        val button = CustomGuiButton()
+        button.clicked = clicked
+        return button
+    }
+
 }
 ```
 
-This will make it so the button can only be clicked once, then it will turn to stone.
+For this button to be used in a cloned context, we need to override the `copy` method and return a cloned button.
 
-You can create more complex things, but we'll keep it at that for now.
+This will make it so the button can only be clicked once, then it will turn to stone.
 
