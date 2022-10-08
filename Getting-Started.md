@@ -1,13 +1,13 @@
 To use KtBukkitGui in your projects, use [Jitpack](https://jitpack.io).
 
 **Maven**
-```mvn
+```html
         <repository>
             <id>jitpack.io</id>
             <url>https://jitpack.io</url>
         </repository>
 ```
-```mvn
+```html
         <dependency>
             <groupId>com.github.Matt-MX</groupId>
             <artifactId>KtBukkitGui</artifactId>
