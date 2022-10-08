@@ -41,7 +41,7 @@ To look at labelled gui slots, look [here](https://wiki.vg/Inventory).
 
 We will start by adding a Dirt block called "Foo" with a gray colour. 
 
-```
+```kotlin
 class CustomGUI : GuiScreen("Example GUI", 4) {
     init {
         GuiButton() named "&7Foo" slot 0 childOf this
@@ -55,7 +55,7 @@ Make sure to include `childOf` in order to register the button to the GUI.
 
 We've made a button, now let's add some interactivity.
 
-```
+```kotlin
 class CustomGUI : GuiScreen("Example GUI", 4) {
     init {
         GuiButton()
