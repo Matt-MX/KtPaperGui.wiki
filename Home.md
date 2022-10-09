@@ -16,6 +16,8 @@ To use KtBukkitGui in your projects, use [Jitpack](https://jitpack.io).
             <version>master-SNAPSHOT</version>
         </dependency>
 ```
+To avoid issues, make sure to shade KtGui (build with dependancy)
+
 [View other methods](https://jitpack.io/#Matt-MX/KtBukkitGui/-SNAPSHOT)
 
 In the `onEnable()` function of the main class of your plugin, make sure to call
