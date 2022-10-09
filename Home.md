@@ -18,6 +18,11 @@ To use KtBukkitGui in your projects, use [Jitpack](https://jitpack.io).
 ```
 [View other methods](https://jitpack.io/#Matt-MX/KtBukkitGui/-SNAPSHOT)
 
+In the `onEnable()` function of the main class of your plugin, make sure to call
+```kotlin
+GuiManager.init(this)
+```
+Where `this` is the plugin instance.
 
 # Creating a GUI
 
