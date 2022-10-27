@@ -10,7 +10,7 @@ This will create a usable scoreboard with the title of `Title`.
 
 **Remember that titles can only be up to 16 chars long**
 
-# Adding lines
+## Adding lines
 
 ```kotlin
 val scoreboard = scoreboard("Title") {
@@ -42,7 +42,7 @@ val scoreboard = animatedScoreboard("Title", 10)
 
 We add lines like normal in the static method.
 
-# Animating the scoreboard
+## Animating the scoreboard
 
 We decide what animations we want in the `update` call.
 
@@ -67,7 +67,7 @@ Calling this will begin an async repeating task with a delay of what we provided
 
 We can always cancel this with the `scoreboard.cancel()` call.
 
-# Final animated scoreboard
+## Final animated scoreboard
 
 ```kotlin
 val scoreboard = animatedScoreboard("Title", 10) {
