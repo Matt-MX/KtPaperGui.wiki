@@ -28,15 +28,35 @@ Where `this` is the plugin instance.
 
 # Creating a GUI
 
-To create a GUI we can do it as a class or dynamically.
+To create a GUI, we can either extend `GuiScreen`, or build it dynamically from DSL or otherwise.
 
-We'll start with a class example.
-
-Create a class that extends `GuiScreen`, and provide the parameters.
-
+### Extending GuiScreen
 ```kotlin
 class CustomGUI : GuiScreen("Example GUI", 4) {
 
+}
+```
+
+### Building with an object
+```kotlin
+val gui = GuiScreen("Example GUI", 4)
+```
+
+### Building with DSL
+```kotlin
+val gui = gui {
+    title = "Example GUI"
+    rows = 1
+    // You can add buttons like this using DSL
+    button(this) {
+        material(Material.PAPER)
+        named("&cThis GUI was built using Kotlin's DSL.")
+        lore {
+            add("&7For more information on building GUIs using DSL")
+            add("&7check the GitHub wiki on KtBukkitGui.")
+        }
+        slot(4)
+    }
 }
 ```
 
