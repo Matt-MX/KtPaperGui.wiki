@@ -4,17 +4,18 @@ To use KtBukkitGui in your projects, use [Jitpack](https://jitpack.io).
 
 **Maven**
 ```html
-        <repository>
-            <id>jitpack.io</id>
-            <url>https://jitpack.io</url>
-        </repository>
+<repository>
+  <id>pvphub-releases<id/>
+  <name>PvPHub Development<name/>
+  <url>https://maven.pvphub.me/releases<url/>
+<repository/>
 ```
 ```html
-        <dependency>
-            <groupId>com.github.Matt-MX</groupId>
-            <artifactId>KtBukkitGui</artifactId>
-            <version>master-SNAPSHOT</version>
-        </dependency>
+<dependency>
+  <groupId>com.mattmx<groupId/>
+  <artifactId>ktgui<artifactId/>
+  <version>1.0<version/>
+<dependency/>
 ```
 To avoid issues, make sure to shade KtGui (build with dependancy)
 
