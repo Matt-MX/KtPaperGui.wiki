@@ -67,6 +67,23 @@ Calling this will begin an async repeating task with a delay of what we provided
 
 We can always cancel this with the `scoreboard.cancel()` call.
 
+## Using RGB
+
+To use RGB values in our lines we need to use a special method called `addRGB` and `setRGB`
+
+For example let's make a line with RGB and animate it.
+
+```kotlin
+val scoreboard = animatedScoreboard("RGB example", 10) {
+    add("Non RGB Line")
+    addRGB("#33eef3This line is RGB")
+}.update {
+    setRGB(1, "#8736f3This line is updated!")
+}.begin(plugin)
+
+player.scoreboard = scoreboard.scoreboard()
+```
+
 ## Final animated scoreboard
 
 ```kotlin
