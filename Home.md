@@ -88,8 +88,8 @@ class CustomGUI : GuiScreen("Example GUI", 4) {
     init {
         GuiButton()
             .click {
-                left = { e -> e.whoClicked.sendMessage("Hello World")}
-                right = { e -> e.whoClicked.sendMessage("Right click!")}
+                left = { player.sendMessage("Hello World")}
+                right = { player.sendMessage("Right click!")}
             } named "&7Foo" slot 0 childOf this
     }
 }
