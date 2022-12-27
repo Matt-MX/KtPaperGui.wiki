@@ -136,12 +136,12 @@ Let's add some custom functionality.
 class CustomGuiButton() : GuiButton() {
     private var clicked = false
 
-    override fun thisClicked(e: InventoryClickEvent) {
+    override fun thisClicked(e: ButtonClickedEvent) {
         if (clicked) return
         clicked = true
         item = ItemBuilder(Material.STONE).name("&7Unavailable").make()
         // Update the item for the player
-        update(e.whoClicked as Player)
+        update(e.player)
         // Call this if you want other events to be called
         super.thisClicked(e)
     }
