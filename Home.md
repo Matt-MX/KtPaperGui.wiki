@@ -14,7 +14,7 @@ To use KtBukkitGui in your projects, use [Jitpack](https://jitpack.io).
 <dependency>
   <groupId>com.mattmx<groupId/>
   <artifactId>ktgui<artifactId/>
-  <version>1.0<version/>
+  <version>-SNAPSHOT<version/>
 <dependency/>
 ```
 To avoid issues, make sure to shade KtGui (build with dependancy)
