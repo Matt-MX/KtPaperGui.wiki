@@ -19,7 +19,7 @@ To use KtBukkitGui in your projects, use [Jitpack](https://jitpack.io).
 ```
 To avoid issues, make sure to shade KtGui (build with dependancy)
 
-[View other methods](https://maven.pvphub.me/#/)
+[View other dependency managers](https://maven.pvphub.me/#/)
 
 In the `onEnable()` function of the main class of your plugin, make sure to call
 ```kotlin
