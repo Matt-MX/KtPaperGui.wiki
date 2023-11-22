@@ -20,3 +20,5 @@ event<PlayerJoinEvent>(this) {
   player.sendMessage("&7Welcome back &c${player.name}".color())
 }
 ```
+
+Inside the plugin class you do not need to provide the instance of the plugin as a parameter.
