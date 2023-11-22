@@ -47,3 +47,5 @@ fun update(scoreboard: Scoreboard) = scoreboard.apply {
 We can now call this method wherever we want, in an event or with a Scheduler.
 
 You are not limited to inside of methods, you can change the scoreboard lines at any point in your plugins with `Scoreboard#set(index, component)`.
+
+Scoreboards also fully support RGB.
