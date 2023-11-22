@@ -81,46 +81,28 @@ class CustomGUI : GuiScreen(!"Example GUI", 4) {
             .click {
                 ClickType.LEFT + ClickType.RIGHT {
                     player.sendMessage(!"&cHello, world")
+                    material(Material.DIAMOND) // Set material to diamond
+                    update() // Apply new item
                 }
             } named !"&7Foo" slot 0 childOf this
-
-        // alternatively:
-        button(Material.DIRT) {
-            named(!"&7Foo")
-        } slot 0
     }
 }
 ```
 
-The library supports every type of click event.
-
-You can find a list of their names [here](https://github.com/Matt-MX/KtBukkitGui/blob/master/src/main/kotlin/com/mattmx/ktgui/components/ClickEvents.kt).
-
 # Opening the GUI
-
-In order to give more options, you can make GUIs defined once, and then clone them to behave differently depending on who opens them.
-
-If you are creating a new instance per GUI then simply do the following.
 
 ```kotlin
 CustomGUI().open(player)
 ```
 
-If you are sharing GUIs instead of making a new instance per gui, do this.
+# Creating custom GUI button components
+
+To get started, create a new class extending `GuiButton`.
+
+If you wish to support [Signals](https://google.com) extend `SignalButton`
 
 ```kotlin
-// gui is the gui instance
-gui.createCopyAndOpen(player)
-```
-
-# Creating custom GUI buttons
-
-Creating custom GUI buttons is a nice thing we offer.
-
-To get started, create a new class extending `GuiButton` or `IGuiButton`.
-
-```kotlin
-class CustomGUIButton() : GuiButton() {
+class LockedGuiButton() : GuiButton() {
 
 }
 ```
@@ -130,29 +112,18 @@ This object can now already be added to GUIs with the same functionality as a no
 Let's add some custom functionality.
 
 ```kotlin
-class CustomGuiButton() : GuiButton() {
+class LockedGuiButton() : GuiButton() {
     private var clicked = false
 
     override fun thisClicked(e: ButtonClickedEvent) {
         if (clicked) return
         clicked = true
-        item = ItemBuilder(Material.STONE).name("&7Unavailable").make()
-        // Update the item for the player
-        update(e.player)
-        // Call this if you want other events to be called
+        item = (KT ib Material.STONE named !"&7Unavailable").build()
+        update()
         super.thisClicked(e)
     }
-
-    override fun copy(parent: IGuiScreen): CustomGuiButton {
-        val button = CustomGuiButton()
-        button.clicked = clicked
-        return button
-    }
-
 }
 ```
 
-For this button to be used in a cloned context, we need to override the `copy` method and return a cloned button.
-
-This will make it so the button can only be clicked once, then it will turn to stone.
+We have created a button that can only be used once, now let's put it into a GUI.
 
