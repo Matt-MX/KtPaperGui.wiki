@@ -1,7 +1,5 @@
 # Getting Started
 
-To use KtBukkitGui in your projects, use [Jitpack](https://jitpack.io).
-
 **Maven**
 ```html
 <repository>
@@ -14,10 +12,14 @@ To use KtBukkitGui in your projects, use [Jitpack](https://jitpack.io).
 <dependency>
   <groupId>com.mattmx<groupId/>
   <artifactId>ktgui<artifactId/>
-  <version>-SNAPSHOT<version/>
+  <version>${version}<version/>
 <dependency/>
 ```
-To avoid issues, make sure to shade KtGui (build with dependancy)
+To avoid issues, make sure you do **not** shade KtGUI.
+
+You are also required to provide the Kotlin Standard Library your self.
+
+I recommend you do this with the use of [this plugin](https://modrinth.com/plugin/mckotlin)
 
 [View other dependency managers](https://maven.pvphub.me/#/)
 
@@ -31,66 +33,61 @@ Where `this` is the plugin instance.
 
 To create a GUI, we can either extend `GuiScreen`, or build it dynamically from DSL or otherwise.
 
+The `!` bang operator we are using in this example simply calls `String#component`, translating color codes and formatting, converting your `String` into a `Component`, which are required in Paper.
+
 ### Extending GuiScreen
 ```kotlin
-class CustomGUI : GuiScreen("Example GUI", 4) {
+class CustomAnvilGUI : GuiScreen(!"Example GUI", type = InventoryType.ANVIL) {
 
 }
 ```
 
-### Building with an object
 ```kotlin
-val gui = GuiScreen("Example GUI", 4)
-```
-
-### Building with DSL
-```kotlin
-val gui = gui {
-    title = "Example GUI"
-    rows = 1
-    // You can add buttons like this using DSL
-    button(this) {
-        material(Material.PAPER)
-        named("&cThis GUI was built using Kotlin's DSL.")
-        lore {
-            add("&7For more information on building GUIs using DSL")
-            add("&7check the GitHub wiki on KtBukkitGui.")
-        }
-        slot(4)
-    }
+val guiWithTwoRows = gui {
+    title = !"Example GUI"
+    rows = 2
 }
 ```
 
 # Adding buttons
 
-You can add as many buttons to the gui as you want, make sure to not go over the amount of slots in that gui!
+You can add anything extending `GuiButton` to a screen.
 
 To look at labelled gui slots, look [here](https://wiki.vg/Inventory).
 
-We will start by adding a Dirt block called "Foo" with a gray colour. 
-
 ```kotlin
-class CustomGUI : GuiScreen("Example GUI", 4) {
+class CustomGUI : GuiScreen(!"Example GUI", 4) {
     init {
-        GuiButton() named "&7Foo" slot 0 childOf this
+        GuiButton(Material.DIRT) named !"&7Foo" slot 0 childOf this
+
+        // alternatively:
+        button(Material.DIRT) {
+            named(!"&7Foo")
+        } slot 0
     }
 }
 ```
 
-Make sure to include `childOf` in order to register the button to the GUI.
+Make sure to include `childOf` in order to register the button to the GUI. The `GuiScreen#button()` method will do it for you.
 
 # Adding Click events.
 
 We've made a button, now let's add some interactivity.
 
 ```kotlin
-class CustomGUI : GuiScreen("Example GUI", 4) {
+class CustomGUI : GuiScreen(!"Example GUI", 4) {
     init {
-        GuiButton()
+        GuiButton(Material.DIRT)
             .click {
-                left = { player.sendMessage("Hello World")}
-                right = { player.sendMessage("Right click!")}
-            } named "&7Foo" slot 0 childOf this
+                ClickType.LEFT + ClickType.RIGHT {
+                    player.sendMessage(!"&cHello, world")
+                }
+            } named !"&7Foo" slot 0 childOf this
+
+        // alternatively:
+        button(Material.DIRT) {
+            named(!"&7Foo")
+        } slot 0
     }
 }
 ```
