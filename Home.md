@@ -8,7 +8,7 @@ repositories {
     maven("https://maven.pvphub.me/releases")
 }
 ```
-```html
+```kts
 dependencies {
     compileOnly("com.mattmx:ktgui:2.0")
 }
