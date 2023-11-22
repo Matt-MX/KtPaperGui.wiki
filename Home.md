@@ -36,7 +36,7 @@ dependencies {
 
 [View other dependency managers](https://maven.pvphub.me/#/)
 
-To avoid issues, make sure you do **not** shade KtGUI, and instead [**download the plugin here**](https://github.com/Matt-MX/KtBukkitGui/actions)!
+To avoid issues, make sure you do **not** shade KtGUI, and instead [**download the plugin here**](https://github.com/Matt-MX/KtBukkitGui/actions); under the **Artifacts** section, download `build-output`.
 
 You are also required to provide the Kotlin Standard Library your self.
 
