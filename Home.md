@@ -1,6 +1,23 @@
 # Getting Started
 
-**Maven**
+<details>
+<summary>Gradle (Kotlin)</summary>
+
+```kts
+repositories {
+    maven("https://maven.pvphub.me/releases")
+}
+```
+```html
+dependencies {
+    compileOnly("com.mattmx:ktgui:2.0")
+}
+```
+</details>
+
+<details>
+<summary>Maven</summary>
+
 ```html
 <repository>
   <id>pvphub-releases<id/>
@@ -15,13 +32,15 @@
   <version>${version}<version/>
 <dependency/>
 ```
-To avoid issues, make sure you do **not** shade KtGUI.
+</details>
+
+[View other dependency managers](https://maven.pvphub.me/#/)
+
+To avoid issues, make sure you do **not** shade KtGUI, and instead [**download the plugin here**](https://github.com/Matt-MX/KtBukkitGui/actions)!
 
 You are also required to provide the Kotlin Standard Library your self.
 
 I recommend you do this with the use of [this plugin](https://modrinth.com/plugin/mckotlin)
-
-[View other dependency managers](https://maven.pvphub.me/#/)
 
 In the `onEnable()` function of the main class of your plugin, make sure to call
 ```kotlin
