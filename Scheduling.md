@@ -36,4 +36,8 @@ class Game {
 
    // your code ...
   }
+
+  fun cancelGame() {
+    tasks.cancelAll()
+  }
 }
