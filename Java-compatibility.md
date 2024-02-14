@@ -37,3 +37,5 @@ gui.effectBlock(() -> new GuiButton(Material.DIAMOND)
   .childOf(gui)
 );
 ```
+
+todo command builders and events
