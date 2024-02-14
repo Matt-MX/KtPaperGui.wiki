@@ -1,6 +1,32 @@
 KtGui now has it's own Scheduling system, found in `scheduling.kt`.
 
 ## Usage
+Simply call `async`, `sync` following the operation.
+- `sync`
+- `syncDelayed`
+- `syncRepeating`
+- `async`
+- `asyncDelayed`
+- `asyncRepeating`
+
+## Utility functions
+We can use the following functions to help enforce thread safety.
+- `forceMainThread`
+- `forceAsync`
+- `isAync`
+
+For example, if we want to make sure we are running the body of a function on the main thread:
+```kt
+
+fun foo(player: Player) = forceMainThread {
+  player.sendMessage(Component.text("Main thread execution"))
+}
+
+fun bar() = forceAsync {
+  // some database calls or some bulkier task
+}
+
+```
 
 ## Task Trackers
 Often you might want to have "pools" of tasks that depend on each other, and cancel each other.
