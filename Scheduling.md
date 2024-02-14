@@ -41,9 +41,11 @@ As well as this, we can also call sync methods to return a future.
 
 ```kt
 async {
+  // Example not the best application but it does have some uses.
   val methodResult = future {
     playersCollection.find(eq("username", "MattMX")).firstOrNull()
-  }
+  }.await
+
 }
 ```
 
