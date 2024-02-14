@@ -17,7 +17,6 @@ We can use the following functions to help enforce thread safety.
 
 For example, if we want to make sure we are running the body of a function on the main thread:
 ```kt
-
 fun foo(player: Player) = forceMainThread {
   player.sendMessage(Component.text("Main thread execution"))
 }
@@ -26,6 +25,16 @@ fun bar() = forceAsync {
   // some database calls or some bulkier task
 }
 
+fun fizz() {
+  println("fizz")
+
+  forceMainThread {
+    println("main")
+    forceAsync {
+      println("async")
+    }
+  }
+}
 ```
 
 ## Task Trackers
