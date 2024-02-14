@@ -37,6 +37,16 @@ fun fizz() {
 }
 ```
 
+As well as this, we can also call sync methods to return a future.
+
+```kt
+async {
+  val methodResult = future {
+    playersCollection.find(eq("username", "MattMX")).firstOrNull()
+  }
+}
+```
+
 ## Task Trackers
 Often you might want to have "pools" of tasks that depend on each other, and cancel each other.
 
