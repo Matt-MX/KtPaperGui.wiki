@@ -9,6 +9,24 @@ Simply call `async`, `sync` following the operation.
 - `asyncDelayed`
 - `asyncRepeating`
 
+```kt
+asyncDelayed(20.seconds) {
+  println("20s later")
+}
+
+// BukkitTask object is both returned and accepted into the code block.
+var passed = 0
+val task = asyncRepeating(1.minutes) {
+  println("1 minute passed")
+  passed++
+  
+  // Cancel after 10 minutes.
+  if (passed == 10) {
+    cancel()
+  }
+}
+```
+
 ## Utility functions
 We can use the following functions to help enforce thread safety.
 - `forceMainThread`
