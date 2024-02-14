@@ -5,7 +5,7 @@ These alternative methods are marked with annotation `@JavaCompatibility` to dif
 ## Creating a GUI
 Almost the same as Kotlin, but we can't use the `gui` block. Instead we can instantiate a new `GuiScreen` (or whatever extends that) and use the method `addChild` as a builder to add buttons.
 
-If you want you can still call `GuiButton#childOf(GuiScreen parent)`.
+If you want you can still call `GuiButton#childOf(GuiScreen parent)` for the same effect.
 
 ```java
 GuiScreen gui = new GuiScreen(Component.text("Title"), 3)
