@@ -1,3 +1,5 @@
+# This will be revisited soon, as I'm not happy with the messy code it leads to.
+
 # Creating a conversation
 
 We've made the Bukkit Conversation API even easier.
