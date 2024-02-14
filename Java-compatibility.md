@@ -38,4 +38,17 @@ gui.effectBlock(() -> new GuiButton(Material.DIAMOND)
 );
 ```
 
-todo command builders and events
+## Events DSL
+Java methods have been added for better support.
+Instead of using `event`, you should use `javaEvent`
+
+```java
+// There are multiple methods to supply `EventPriority` and `ignoreCancelled`.
+javaEvent(plugin, PlayerJoinEvent.class, (event) -> {
+  event.getPlayer().sendMessage(Component.text("welcome!"));
+  return null;
+});
+```
+
+
+todo command builders, scoreboard
