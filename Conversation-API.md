@@ -35,7 +35,7 @@ For simple options, you should override the `validate` method, which takes in a 
 ## Example
 
 ```kotlin
-conversation {
+conversation<Player> {
   // Exit if the user types 'cancel'
   exitOn = "cancel"
 
@@ -55,7 +55,7 @@ conversation {
     range = (0..99)
     repeatIfInvalid = false
     runs {
-      conversable.sendMessage(!"&7You will be ${result + 1} years old next year")
+      conversable.sendMessage(!"&7You will be ${result.get() + 1} years old next year")
     }
     invalid {
       conversable.sendMessage(!"&cYou can't be that old!")
