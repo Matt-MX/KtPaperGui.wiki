@@ -30,6 +30,24 @@ KtGUI comes built-in with the following inputs:
 
 To create your own options, you can extend the class `RawConversationStep<T, C>` where `T` is the variable class, and `C` is the `Conversable` provided by the Conversation builder.
 
+For example, here is a JSON conversation step.
+
+```kotlin
+class JsonConversationStep<C : Conversable> : RawConversationStep<JsonElement, C>() {
+
+  override fun validate(input: String?): Optional<JsonElement> {
+    if (input == null) return Optional.empty()
+
+    val jsonResult = runCatching {
+      JsonParser.parseString(input)
+    }
+
+    return Optional.ofNullable(jsonResult.getOrNull())
+  }
+
+}
+```
+
 For simple options, you should override the `validate` method, which takes in a nullable string, and returns an `Optional` containing an instance of your class `T` after being parsed or handled. Returning an empty optional will cause the input to be seen as invalid.
 
 ## Example
