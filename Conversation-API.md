@@ -4,7 +4,7 @@ KtGUI brings a robust and adaptable yet lightweight api to the table.
 
 To start a conversation:
 
-```kt
+```kotlin
 // `plugin` arg is optional, by default, KtGUI will use `GuiManager.owningPlugin`
 conversation(plugin) {
 
