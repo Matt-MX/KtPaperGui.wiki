@@ -28,4 +28,38 @@ KtGUI comes built-in with the following inputs:
 - `getDouble`
 - `getFloat`
 
-To
+To create your own options, you can extend the class `RawConversationStep<T, C>` where `T` is the variable class, and `C` is the `Conversable` provided by the Conversation builder.
+
+For simple options, you should override the `validate` method, which takes in a nullable string, and returns an `Optional` containing an instance of your class `T` after being parsed or handled. Returning an empty optional will cause the input to be seen as invalid.
+
+## Example
+
+```kotlin
+conversation {
+  // Exit if the user types 'cancel'
+  exitOn = "cancel"
+
+  getString {
+    message = !"&7Please input a username"
+    matches { result.isPresent && result.get().length in (3..16) }
+    runs {
+      conversable.sendMessage(!"&7Your username is now ${result}")
+    }
+    invalid {
+      conversable.sendMessage(!"&cThat username is invalid!")
+    }
+  }
+
+  getInteger {
+    title = !"&aInput your age"
+    range = (0..99)
+    repeatIfInvalid = false
+    runs {
+      conversable.sendMessage(!"&7You will be ${result + 1} years old next year")
+    }
+    invalid {
+      conversable.sendMessage(!"&cYou can't be that old!")
+    }
+  }
+}
+```
