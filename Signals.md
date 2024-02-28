@@ -108,7 +108,7 @@ val test = gui(!"Counter Button", 1) {
   var start = System.currentTimeMillis()
 
   // Will refresh once every 20 ticks (1 second)
-  repeat(20) {
+  refresh(20) {
     val time = Duration.ofMillis(System.currentTimeMillis() - start).pretty()    
 
     button(Material.CLOCK) {
