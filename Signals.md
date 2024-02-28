@@ -93,3 +93,31 @@ We now need to use `Signal#invoke()` to access the value stored within.
 To modify the Signal internally, we can call `Signal#mut { /* code */ }` which will run the code block and update the value.
 
 If we want to completely change the value of the Signal, we can use `Signal#setTo(newValue)` or `Signal#invoke(newValue)`.
+
+# Refresh Block
+We can't always keep track of our variables and where they change.
+
+If you find yourself in this situation, the simplest solution to update your button components is to use a `RefreshBlock`.
+
+The `refresh` block will update any code inside of it via an async scheduled loop using the Bukkit scheduling API.
+
+KtGui will automatically remove the task if the gui is destroyed (player quits, closes gui, no more gui audience)
+
+```kt
+val test = gui(!"Counter Button", 1) {
+  var start = System.currentTimeMillis()
+
+  // Will refresh once every 20 ticks (1 second)
+  repeat(20) {
+    val time = Duration.ofMillis(System.currentTimeMillis() - start).pretty()    
+
+    button(Material.CLOCK) {
+      named(!"&f${time}")
+      lore(!"&aClick to reset")
+      click.left {
+        start = System.currentTimeMillis()
+      }
+    } slot 4
+  }
+}
+```
