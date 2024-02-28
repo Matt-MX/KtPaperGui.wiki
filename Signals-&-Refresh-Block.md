@@ -25,10 +25,12 @@ To use the Signal we need to use a `SignalButton`, since not all `GuiButton`s re
 ```kt
 val signalsExample = gui(!"Signals", InventoryType.HOPPER) {
     var counter by signal(0)
+    
+    effect {
+        button(Material.GUNPOWDER) {
 
-    signalButton(Material.GUNPOWDER) {
-
-    } childOf this slot 2
+        } childOf this slot 2
+    }
 }
 ```
 
@@ -38,16 +40,18 @@ Now let's make it change when we click the button.
 val signalsExample = gui(!"Signals", InventoryType.HOPPER) {
     var counter by signal(0)
 
-    signalButton(Material.GUNPOWDER) {
-        named(!"&d&lYou have clicked $counter times")
-        material(if (counter == 0) Material.GUNPOWDER else Material.GLOWSTONE)
+    effect {
+        button(Material.GUNPOWDER) {
+            named(!"&d&lYou have clicked $counter times")
+            material(if (counter == 0) Material.GUNPOWDER else Material.GLOWSTONE)
 
-        click {
-            ClickType.LEFT {
-                counter++
+            click {
+                ClickType.LEFT {
+                    counter++
+                }
             }
-        }
-    } childOf this slot 2
+        } childOf this slot 2
+    }
 }
 ```
 
@@ -66,22 +70,24 @@ For example:
 val signalsListExample = gui(!"Signals (List)", InventoryType.HOPPER) {
     val list = signal<Nothing, ArrayList<String>>(arrayListOf("MattMX", "GabbySimon"))
 
-    signalButton(Material.BOOK) {
-        named(!"${list().size}")
-        lore {
-            list().forEach { li -> add(!"&f- &7$li") }
-        }
-        click {
-            ClickType.LEFT {
-                list.mut { add("MattMX") }
+    effect {
+        button(Material.BOOK) {
+            named(!"${list().size}")
+            lore {
+                list().forEach { li -> add(!"&f- &7$li") }
             }
-            ClickType.RIGHT {
-                list.mut { remove("MattMX") }
-            }
-            ClickType.DROP {
-                list setTo arrayListOf()
-                // Alternatively:
-                list(arrayListOf())
+            click {
+                ClickType.LEFT {
+                    list.mut { add("MattMX") }
+                }
+                ClickType.RIGHT {
+                    list.mut { remove("MattMX") }
+                }
+                ClickType.DROP {
+                    list setTo arrayListOf()
+                    // Alternatively:
+                    list(arrayListOf())
+                }
             }
         }
     }
