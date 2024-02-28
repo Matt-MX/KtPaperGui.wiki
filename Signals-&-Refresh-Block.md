@@ -29,7 +29,7 @@ val signalsExample = gui(!"Signals", InventoryType.HOPPER) {
     effect {
         button(Material.GUNPOWDER) {
 
-        } childOf this slot 2
+        } slot 2
     }
 }
 ```
@@ -50,7 +50,7 @@ val signalsExample = gui(!"Signals", InventoryType.HOPPER) {
                     counter++
                 }
             }
-        } childOf this slot 2
+        } slot 2
     }
 }
 ```
@@ -89,7 +89,7 @@ val signalsListExample = gui(!"Signals (List)", InventoryType.HOPPER) {
                     list(arrayListOf())
                 }
             }
-        }
+        } slot 2
     }
 }
 ```
