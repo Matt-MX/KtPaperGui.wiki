@@ -38,6 +38,25 @@ When specifying an argument type, KtGui will attempt to do tab suggestions and t
 If we had a list of `Dog` objects which hold a `name` property, we can use the `SimpleCommandSuggestion` class.
 
 ```kt
+class Dog(val name: String)
+
+val dogs = arrayListOf(Dog("Foo"), Dog("Bar"))
+
+fun getDogs() = dogs
+
+CommandSuggestionRegistry.register(
+    "dog_name",
+    SimpleCommandSuggestion(Dog::name, ::getDogs)
+)
+
+// ...
+
+val dog by argument<Dog>("dog_name")
+("pet" / dog) {
+    runs<CommandSender> {
+        reply(!"Petted ${dog().name}")
+    }
+} register this
 ```
 
 # Simple/Raw
