@@ -1,6 +1,6 @@
 In KtGUI we added Signals, which are an easy way to update specific parts of your GUI without having to call any methods, allowing you to take an even more declarative approach to your interfaces.
 
-# Signals (Simple)
+# Signals (Primatives/Strings)
 
 Let's start by creating a simple GUI.
 
@@ -59,11 +59,9 @@ Now when a player opens this GUI, the will be met with a GUNPOWDER item, when cl
 
 This means we can create many different signals, each being used in different components. These components will only update if something they mention is changed.
 
-# Signals (Advanced)
+# Signals (Objects)
 
-When using Signals with lists or any objects with underlying data, we cannot tell when some things are changed. This could be changing an attribute in an object or adding to a list.
-
-For these cases, we do **not** use the `by` keyword, and instead assign the Signal directly with `=`.
+When using Signals with lists or any objects with fields we want to change, you should **not** use the `by` keyword, and instead assign the Signal directly with `=`.
 
 For example:
 ```kts
