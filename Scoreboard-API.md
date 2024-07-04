@@ -47,3 +47,30 @@ val scoreboard = dynamicScoreboard(!"&dYour Title") {
 ```
 
 If you wish to update manually you can also call `scoreboard[index] = !"Some other component"` which will update for all players live.
+
+You can also update the title dynamically.
+
+```kt
+val titleChanger = dynamicScoreboard {
+    var counter = 0
+    title { !"&fTitle component ${counter++}" } updateEvery 20L 
+}
+```
+
+Furthermore you can use signals inside the `DynamicScoreboardBuilder`.
+
+```kt
+var counter by signal(0)
+
+val counterDisplay = dynamicScoreboard(!"Times ran") {
+    +{ !"&fYou've done this &a$counter &ftimes." }
+}
+
+("inc-counter").runs<Player> {
+    if (!counterDisplay.isShownFor(sender)) {
+        counterDisplay.showFor(sender)
+    }
+
+    reply(!"&fCounter is now ${counter++}.")
+}
+```
