@@ -26,26 +26,24 @@ You can then display the scoreboard to a player like so.
 scoreboard.showFor(player)
 ```
 
-# Creating an animated scoreboard
+# Creating an dynamic
 
-Since KtGUI 2.0, we now expect you to animate your scoreboards yourself.
+Currently only available on `dev` branch!
 
 ```kotlin
-private int iterations = 0
-fun update(scoreboard: Scoreboard) = scoreboard.apply {
-    val text = "This is a line"
+val scoreboard = dynamicScoreboard(!"&dYour Title") {
 
-    // Calculate the amount of characters we should display
-    val chars = min((iterations % text.length).toInt(), text.length)
+    var t = false
+    val line = scoreboardLine {
+        t = !t
+        !"${if (t) "&c" else "&7"}&m                      "
+    }
 
-    // Update the scoreboard with the new text
-    this[0] = !"&f${text.substring(chars)}"
-    iterations++
+    +line
+    +!"&fStatic line"
+    +{ !"&fServer Time: ${Date()}" }
+    +line
 }
 ```
 
-We can now call this method wherever we want, in an event or with a Scheduler.
-
-You are not limited to inside of methods, you can change the scoreboard lines at any point in your plugins with `Scoreboard#set(index, component)`.
-
-Scoreboards also fully support RGB.
+If you wish to update manually you can also call `scoreboard[index] = !"Some other component"` which will update for all players live.
