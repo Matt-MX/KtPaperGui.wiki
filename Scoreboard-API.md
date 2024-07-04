@@ -26,7 +26,7 @@ You can then display the scoreboard to a player like so.
 scoreboard.showFor(player)
 ```
 
-# Creating an dynamic
+# Creating an dynamic scoreboard
 
 Currently only available on `dev` branch!
 
@@ -41,7 +41,7 @@ val scoreboard = dynamicScoreboard(!"&dYour Title") {
 
     +line
     +!"&fStatic line"
-    +{ !"&fServer Time: ${Date()}" }
+    +{ !"&fServer Time: ${Date()}" } updateEvery 20L // every 1s
     +line
 }
 ```
