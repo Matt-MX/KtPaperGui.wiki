@@ -1,5 +1,9 @@
 KtGui now has it's own Scheduling system, found in `scheduling.kt`.
 
+> [!NOTE]  
+> This feature provides a lightweight wrapper for creating `BukkitTasks`.
+> To avoid callback hell, I recommend using a library such as [Skedule](https://github.com/okkero/Skedule).
+
 ## Usage
 Simply call `async`, `sync` following the operation.
 - `sync`
@@ -68,10 +72,9 @@ async {
 ```
 
 ## Task Trackers
-Often you might want to have "pools" of tasks that depend on each other, and cancel each other.
 
 KtGui 2.0 introduces the class `TaskTracker`, allowing you to create tasks that are stored in a list, and removed when completed.
-Any tasks created in that object will be remembered, and can be cancelled later.
+Any tasks created in that object will be stored and can be later cancelled.
 
 An example usage would be of if you are using a "game state" system.
 
