@@ -8,12 +8,17 @@ Let's begin by making a `/msg` command with two arguments
 
 ```kt
 // Chain declaration
-val player by argument<Player>("player")
-val msg by argument<String>("string", true)
+//val player by argument<Player>("player")
+//val msg by argument<String>("string", true)
+
+val player by playerArgument()
+val msg by greedyStringArgument()
+
 ("msg" / player / msg) {
     runs<CommandSender> {
         // Make sure to invoke the arguments to get their values.
         player().sendMessage(!"[${sender.name} -> Me]: ${msg()}")
+        reply(!"[Me -> ${player().name}]: ${msg()}")
     }
 } register this
 ```
@@ -28,26 +33,21 @@ val msg by argument<String>("string", true)
     }
 } register this
 ```
+
+> [!CAUTION]
+> String parse declaration will be deprecated in 2.5.0
+
 ## Sub commands
 
 We can declare subcommands using the div operator with a list of commands, or we can use the `subcommand` block.
 
 ```kt
-("foo" / 
-    listOf(
-        ("fizz" / someArg) {
-            // ...
-        },
-        ("bar") {
-            // ...
-        },
-    )
-) {
-    subcommand("meow" / someArg) {
-        //...
+("foo") {
+    ("bar" / arg).runs<Player> { /* callback */ }
+    ("fizz" / arg).runs<Player> { /* callback */ }
+    ("buzz" / arg) {
+        // code
     }
-
-    //...
 } register this
 ```
 
@@ -64,14 +64,14 @@ name missing { reply(!"&cName arg is missing") }
     // Will run instead of top level missing callback
     name missing { reply(!"Test") }  
     
-    runs {
+    runs<Player> {
         // ...
     }
 } register this
 
 ("bar" / name) {
     // If missing will run the top level missing callback
-    runs {
+    runs<CommandSender> {
     }
 } register this
 ```
@@ -83,7 +83,7 @@ You can also handle **all** `missing` or `invalid` args by not specifying the ar
 ```kt
 ("bar" / name) {
     // If missing will run the top level missing callback
-    runs {
+    runs<Player> {
     }
 
     invalid {
@@ -94,6 +94,10 @@ You can also handle **all** `missing` or `invalid` args by not specifying the ar
 ```
 
 ### Suggestions
+
+> [!CAUTION]
+> This section will be rewritten since `CommandSuggestionRegistry` will no longer
+> be primarily used for supplying suggestions/values.
 
 When specifying an argument type, KtGui will attempt to do tab suggestions and try to get the value of a provided argument by using the `CommandSuggestionRegistry`.
 
