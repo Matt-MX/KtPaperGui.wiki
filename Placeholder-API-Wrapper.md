@@ -1,4 +1,5 @@
-# ⚠️ Requires PlaceholderAPI
+> [!NOTE]  
+> This feature requires the installation of [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/).
 
 ### Custom placeholders
 You can create custom placeholders with absolute ease by using arguments from the declarative command DSL to depict the structure of your placeholders.
@@ -22,6 +23,10 @@ placeholderExpansion {
 
 This example can then be used like `%ktgui_math_1_+_2%` resulting in `3`.
 
+> [!IMPORTANT]  
+> This feature is new and will not natively support all argument types.
+> It is your responsiblity to allow for PlaceholderAPI support in custom argument types.
+
 ### Included placeholders
 
 KtGUI comes with some build-in ones to help keep branding on your server consistent
@@ -35,6 +40,9 @@ branding:
   dull: '&#CCD6EB'
   primary: '&#E9ECF5'
 ```
+
+> [!TIP]
+> Add any entries you want here as long as they are a string!
 
 You can use these placeholders in-game with `%ktgui_branding_<entry>%` like `%ktgui_branding_name%`.
 
